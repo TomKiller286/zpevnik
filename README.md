@@ -57,3 +57,8 @@ Vlastní nastavení se ukládají místně v zařízení. Mezi zařízeními se 
 PŘED ZVEŘEJNĚNÍM NA GITHUBU
 
 Texty, hudba a další převzatý obsah mohou podléhat autorským právům. Zveřejnění aplikace ani tohoto README samo o sobě neuděluje oprávnění k dalšímu šíření obsažených písní.
+
+## Webová verze
+
+[Otevřít zpěvník v prohlížeči](https://tomkiller286.github.io/zpevnik/) — zkušební verze upravená i pro starší tablety. Poznámky a setlisty se ukládají v konkrétním prohlížeči. APK zůstává dostupná v Releases.
+
