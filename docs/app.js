@@ -26805,6 +26805,28 @@ require('core-js/stable');require('regenerator-runtime/runtime');
 },{"core-js/stable":670,"regenerator-runtime/runtime":671}]},{},[672]);
 
 /* DOM fallbacks for Android 5 / Chrome 37. Loaded before the songbook. */
+function installSongTouchScrolling(reader) {
+  var gesture = null;
+  reader.addEventListener('touchstart', function (event) {
+    if (event.touches.length !== 1) { gesture = null; return; }
+    var touch = event.touches[0];
+    gesture = {x:touch.clientX,y:touch.clientY,left:reader.scrollLeft,top:reader.scrollTop,moved:false};
+  }, false);
+  reader.addEventListener('touchmove', function (event) {
+    if (!gesture || event.touches.length !== 1) { gesture = null; return; }
+    var touch=event.touches[0], dx=gesture.x-touch.clientX, dy=gesture.y-touch.clientY;
+    if (!gesture.moved && Math.abs(dx)<8 && Math.abs(dy)<8) return;
+    gesture.moved=true;
+    var maxX=Math.max(0,reader.scrollWidth-reader.clientWidth),maxY=Math.max(0,reader.scrollHeight-reader.clientHeight);
+    if (!maxX && !maxY) return;
+    if (event.cancelable) event.preventDefault();
+    reader.scrollLeft=Math.max(0,Math.min(maxX,gesture.left+dx));
+    reader.scrollTop=Math.max(0,Math.min(maxY,gesture.top+dy));
+  }, false);
+  function finish(){gesture=null;}
+  reader.addEventListener('touchend',finish,false);
+  reader.addEventListener('touchcancel',finish,false);
+}
 (function () {
   var prototypes = [Element.prototype, DocumentFragment.prototype];
   prototypes.forEach(function (p) {
@@ -26829,6 +26851,7 @@ require('core-js/stable');require('regenerator-runtime/runtime');
   }
   /* Flatten the two rows: old browsers do not understand display:contents/grid. */
   ['.toolbar .transpose','#playerExtras .font'].forEach(function(selector){var wrapper=document.querySelector(selector);while(wrapper.firstChild){var child=wrapper.firstChild;if(child.nodeType===1&&child.tagName==='BUTTON')wrapper.parentNode.insertBefore(child,wrapper);else wrapper.removeChild(child);}wrapper.parentNode.removeChild(wrapper);});
+  installSongTouchScrolling(document.getElementById('reader'));
   function viewport(){document.documentElement.style.setProperty('--web-height',window.innerHeight+'px');document.body.style.height=document.body.classList.contains('stage')?window.innerHeight+'px':'';}
   window.addEventListener('resize',viewport);window.addEventListener('hashchange',viewport);viewport();
   window.webStorageAvailable=true;
@@ -27404,7 +27427,11 @@ function renderSong() {
   })) === null || _state$sets$find === void 0 ? void 0 : _state$sets$find.name) || 'Všechny písničky' : 'Všechny písničky';
 }
 function resize() {
-  if (document.body.classList.contains('stage')) document.body.style.height = window.innerHeight + 'px';else document.body.style.height = '';
+  if (document.body.classList.contains('stage')) {
+    document.body.style.height = window.innerHeight + 'px';
+    var scrollReader = document.getElementById('reader');
+    scrollReader.style.height = Math.max(80, window.innerHeight - scrollReader.getBoundingClientRect().top) + 'px';
+  } else document.body.style.height = '';
   var svg = $('#sheet svg');
   if (!svg || isHome) return;
   var box = svg.viewBox.baseVal;

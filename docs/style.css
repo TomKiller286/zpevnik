@@ -90,11 +90,12 @@ aside{display:none;position:fixed;left:0;top:0;bottom:0;height:100%;width:87%;ma
 #alphabet button,body:not([data-controls="small"]) #alphabet button{flex:0 0 calc(20% - 8px);width:calc(20% - 8px);margin:4px;font-size:32px;min-height:78px}
 body[data-controls="large"] #alphabet button{flex-basis:calc(25% - 8px);width:calc(25% - 8px);font-size:42px;min-height:96px}
 .directory-song .song-number{margin-right:14px}.song-caption small{margin-top:5px}.home-actions button{margin:4px}.set-actions button,.set-entry button{margin:3px}.search input{min-width:0}.directory-heading>button{margin-left:8px}.backup button{margin-right:5px}
-body.stage{height:100vh;overflow:hidden}body.stage main{height:100%;padding:0}body.stage #songView{height:100%;display:flex;flex-direction:column}
+body.stage{height:100vh;overflow:hidden}body.stage main{height:100%;padding:0}body.stage #songView{height:100%;display:block}
 body.stage .toolbar,body.stage #playerExtras{display:flex!important;flex-wrap:nowrap!important;padding:3px!important;flex:0 0 auto!important;gap:0!important;min-height:0!important}
 body.stage .toolbar button,body.stage #playerExtras button{flex:1 1 0!important;width:0!important;min-width:0!important;height:48px!important;min-height:48px!important;margin:2px!important;padding:4px 1px!important;font-size:14px!important;word-wrap:break-word;line-height:1.15}
 body[data-controls="large"].stage .toolbar button,body[data-controls="large"].stage #playerExtras button{height:64px!important;min-height:64px!important;font-size:18px!important}
-body.stage #reader{flex:1 1 0;min-height:0}body.stage #sheet{width:100%;min-width:100%;padding:4px}body.stage #songNote{max-height:20vh}
+body.stage #reader{min-height:0;overflow:auto;touch-action:auto;-webkit-overflow-scrolling:touch}body.stage #sheet{width:100%;min-width:100%;padding:4px}body.stage #songNote{max-height:20vh}
+#reader svg{pointer-events:none;-webkit-user-select:none;user-select:none}
 dialog{display:none;position:fixed;top:8%;left:4%;right:4%;bottom:auto;margin:0 auto;width:92%;max-width:560px;max-height:84%;overflow:auto;background:white;color:#213e31;z-index:200;padding:24px;border:2px solid #6b8375;border-radius:12px;box-shadow:0 0 0 100vmax rgba(19,43,35,.5)}dialog[open]{display:block}.modal-open{overflow:hidden}dialog button{margin:5px}dialog input,dialog textarea{max-width:100%}
 #webHelp{font-size:15px;line-height:1.5;color:#456050;padding:12px 0}#updateCheck{display:none!important}.web-warning{background:#fff0c4;padding:12px;border:1px solid #ab8126}
 body[data-book="matejickovi"] .book-picker select{color:#17558c}body[data-book="koledy"] .book-picker select{color:#87531d}body[data-book="robin"] .book-picker select{color:#684276}
