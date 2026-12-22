@@ -62,3 +62,8 @@ Texty, hudba a další převzatý obsah mohou podléhat autorským právům. Zve
 
 [Otevřít zpěvník v prohlížeči](https://tomkiller286.github.io/zpevnik/) — zkušební verze upravená i pro starší tablety. Poznámky a setlisty se ukládají v konkrétním prohlížeči. APK zůstává dostupná v Releases.
 
+
+## Poslat návrh
+
+Na úvodní stránce a v nabídce Pozn. u písničky je tlačítko Poslat návrh. Formulář připraví e-mail pro twencel@gmail.com s označením [OSADA-NAVRH]. Odeslání potvrdíte ve své poštovní aplikaci. Pokud pošta není nastavená, použijte Zkopírovat návrh. Osobní poznámky se automaticky neodesílají.
+

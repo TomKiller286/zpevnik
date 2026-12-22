@@ -28239,7 +28239,7 @@ function receiveUpdateInfo(info) {
   if (!info || !['current', 'available', 'error'].includes(info.status)) return;
   updateInfo = info;
   $('#updateCheck').disabled = false;
-  $('#updateCheck').textContent = 'Aktualizace · ' + (info.current || '1.12');
+  $('#updateCheck').textContent = 'Aktualizace · ' + (info.current || '1.13');
   var newer = info.status === 'available' && validUpdateUrl(info.download);
   var dismissed = ((_state$updateDismisse = state.updateDismissed) === null || _state$updateDismisse === void 0 ? void 0 : _state$updateDismisse.version) === info.latest && Date.now() - state.updateDismissed.at < 24 * 60 * 60 * 1000;
   $('#updateBanner').hidden = !newer || !info.manual && dismissed;
@@ -28294,6 +28294,147 @@ $('#updateLater').onclick = function () {
   $('#updateBanner').hidden = true;
 };
 checkForUpdates(false);
+var proposalRecipient = 'twencel@gmail.com',
+  proposalTag = '[OSADA-NAVRH]';
+function prepareProposal(_ref11) {
+  var kind = _ref11.kind,
+    title = _ref11.title,
+    message = _ref11.message,
+    name = _ref11.name,
+    book = _ref11.book,
+    song = _ref11.song,
+    source = _ref11.source,
+    id = _ref11.id;
+  var allowed = ['Oprava písně', 'Nová píseň', 'Ovládání zpěvníku', 'Jiný námět'];
+  if (!allowed.includes(kind)) throw Error('Vyber druh návrhu.');
+  message = String(message || '').trim();
+  if (!message) throw Error('Napiš prosím svůj návrh.');
+  if (message.length > 2000) throw Error('Návrh může mít nejvýše 2000 znaků.');
+  var clean = function clean(value) {
+    return String(value || '').replace(/[\r\n\x00-\x1f\x7f]+/g, ' ').trim();
+  };
+  var topic = clean(title).slice(0, 100) || kind;
+  var subject = proposalTag + ' ' + topic;
+  var lines = ['Návrh pro zpěvník Osada', 'Druh: ' + kind, 'Odesílatel: ' + (clean(name).slice(0, 80) || 'neuveden'), 'Prostředí: ' + source, 'Zpěvník: ' + book];
+  if (song) {
+    lines.push('Píseň: ' + song.number + ' · ' + song.title, 'ID písně: ' + song.id);
+  }
+  lines.push('', 'Návrh:', message, '', 'Identifikátor návrhu: ' + (id || crypto.randomUUID()));
+  var body = lines.join('\r\n');
+  return {
+    recipient: proposalRecipient,
+    subject: subject,
+    body: body,
+    mailto: 'mailto:' + proposalRecipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+  };
+}
+function openProposal() {
+  var song = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+  var personalNote = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+  var proposalId = crypto.randomUUID();
+  var body = modal('Poslat návrh'),
+    intro = document.createElement('p');
+  intro.textContent = 'Pro: ' + proposalRecipient + '. Připravíme e-mail. Odeslání potvrdíš ve své poštovní aplikaci.';
+  var context = document.createElement('p');
+  context.className = 'proposal-context';
+  context.textContent = books[state.book] + (song ? ' · ' + song.number + ' ' + song.title : ' · obecný návrh');
+  function field(label, element) {
+    var l = document.createElement('label');
+    l.textContent = label;
+    l.append(element);
+    return l;
+  }
+  var kind = document.createElement('select');
+  ['Oprava písně', 'Nová píseň', 'Ovládání zpěvníku', 'Jiný námět'].forEach(function (text) {
+    var o = document.createElement('option');
+    o.textContent = o.value = text;
+    kind.append(o);
+  });
+  kind.value = song ? 'Oprava písně' : 'Jiný námět';
+  var title = document.createElement('input');
+  title.maxLength = 100;
+  title.value = song ? song.title : '';
+  title.placeholder = 'Stručně, čeho se návrh týká';
+  var message = document.createElement('textarea');
+  message.maxLength = 2000;
+  message.rows = 5;
+  message.placeholder = 'Popiš opravu nebo napiš, co bys chtěl doplnit.';
+  var name = document.createElement('input');
+  name.maxLength = 80;
+  name.autocomplete = 'name';
+  var status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  var actions = document.createElement('div');
+  actions.className = 'proposal-actions';
+  var data = function data() {
+    return prepareProposal({
+      kind: kind.value,
+      title: title.value,
+      message: message.value,
+      name: name.value,
+      book: books[state.book],
+      song: song,
+      source: window.AndroidHost ? 'Android APK 1.13' : 'Web',
+      id: proposalId
+    });
+  };
+  var email = button('Připravit e-mail', function () {
+    try {
+      var _window$AndroidHost5;
+      var p = data();
+      if ((_window$AndroidHost5 = window.AndroidHost) !== null && _window$AndroidHost5 !== void 0 && _window$AndroidHost5.proposeByEmail) AndroidHost.proposeByEmail(p.subject, p.body);else window.location.href = p.mailto;
+      status.textContent = 'Pokud se pošta neotevřela, použij Zkopírovat návrh. Návrh odešli na ' + proposalRecipient + '.';
+    } catch (e) {
+      status.textContent = e.message;
+      message.focus();
+    }
+  });
+  email.className = 'primary';
+  var copy = button('Zkopírovat návrh', function () {
+    try {
+      var p = data(),
+        text = 'Komu: ' + p.recipient + '\nPředmět: ' + p.subject + '\n\n' + p.body;
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.readOnly = true;
+      area.setAttribute('aria-label', 'Návrh ke zkopírování');
+      body.append(area);
+      area.focus();
+      area.select();
+      var copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (_unused7) {}
+      status.textContent = copied ? 'Návrh je zkopírovaný. Vlož jej do e-mailu a odešli na ' + proposalRecipient + '.' : 'Označený text zkopíruj a pošli na ' + proposalRecipient + '.';
+      if (copied) area.remove();
+    } catch (e) {
+      status.textContent = e.message;
+      message.focus();
+    }
+  });
+  actions.append(email, copy);
+  body.append(intro, context, field('Druh návrhu', kind), field('Předmět', title), field('Tvůj návrh', message), field('Tvoje jméno (nepovinné)', name));
+  if (personalNote) body.append(button('Použít moji poznámku', function () {
+    message.value = personalNote.slice(0, 2000);
+    message.focus();
+  }));
+  body.append(actions, status);
+}
+$('#sendProposal').onclick = function () {
+  return openProposal();
+};
+var openPersonalNote = $('#playerNote').onclick;
+$('#playerNote').onclick = function () {
+  openPersonalNote();
+  var body = $('#modalBody'),
+    explanation = document.createElement('p');
+  explanation.textContent = 'Vlastní poznámka zůstává u tebe. Návrh pro správce můžeš připravit zvlášť.';
+  var action = button('Poslat návrh', function () {
+    var draft = body.querySelector('textarea').value;
+    openProposal(selected, draft);
+  });
+  body.append(explanation, action);
+};
 if (!window.webStorageAvailable) {
   var warning = document.createElement("p");
   warning.className = "web-warning";
