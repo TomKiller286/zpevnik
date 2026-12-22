@@ -26903,6 +26903,7 @@ var state = _objectSpread({
   notes: {},
   views: {},
   controlSize: 'auto',
+  listOrder: 'title',
   book: 'osada'
 }, saved);
 var books = {
@@ -26918,6 +26919,7 @@ var bookColors = {
   robin: '#684276'
 };
 if (!books[state.book]) state.book = 'osada';
+if (!['title', 'number'].includes(state.listOrder)) state.listOrder = 'title';
 var linked = allSongs.find(function (s) {
   return s.id === location.hash.slice(1);
 });
@@ -27180,7 +27182,7 @@ function listSongs() {
       return s.id === id;
     });
   }).filter(Boolean) : _toConsumableArray(songs).sort(function (a, b) {
-    return a.title.localeCompare(b.title, 'cs');
+    return state.listOrder === 'number' ? a.number - b.number : a.title.localeCompare(b.title, 'cs');
   });
   return list.filter(function (s) {
     return (query.trim() || !letter || set || initial(s) === letter) && (query.trim() || filter !== 'learn' || s.learn) && (query.trim() || filter !== 'fav' || state.favorites.includes(s.id)) && matchesSong(s, query);
@@ -27258,6 +27260,11 @@ function renderAlphabet() {
 }
 function renderDirectory(list) {
   var _$3;
+  ['title', 'number'].forEach(function (order) {
+    var b = $('#sort' + (order === 'title' ? 'Title' : 'Number'));
+    b.setAttribute('aria-pressed', state.listOrder === order);
+    b.classList.toggle('selected', state.listOrder === order);
+  });
   var searching = !!$('#search').value.trim();
   $('#home').classList.toggle('searching', searching);
   $('#clearSearch').hidden = !searching;
@@ -27268,6 +27275,17 @@ function renderDirectory(list) {
   })));
   if (!list.length) $('#directory').innerHTML = '<p class="empty">Žádná písnička neodpovídá hledání. Zkus jiné písmeno nebo zruš hledání.</p>';
 }
+function setListOrder(order) {
+  state.listOrder = order;
+  save();
+  renderList();
+}
+$('#sortTitle').onclick = function () {
+  return setListOrder('title');
+};
+$('#sortNumber').onclick = function () {
+  return setListOrder('number');
+};
 function scrollToSongs() {
   var focusId = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
   var row = focusId ? $('#directory').querySelector('[data-song-id="' + focusId + '"]') : $('#directory button');
@@ -28239,7 +28257,7 @@ function receiveUpdateInfo(info) {
   if (!info || !['current', 'available', 'error'].includes(info.status)) return;
   updateInfo = info;
   $('#updateCheck').disabled = false;
-  $('#updateCheck').textContent = 'Aktualizace · ' + (info.current || '1.14');
+  $('#updateCheck').textContent = 'Aktualizace · ' + (info.current || '1.15');
   var newer = info.status === 'available' && validUpdateUrl(info.download);
   var dismissed = ((_state$updateDismisse = state.updateDismissed) === null || _state$updateDismisse === void 0 ? void 0 : _state$updateDismisse.version) === info.latest && Date.now() - state.updateDismissed.at < 24 * 60 * 60 * 1000;
   $('#updateBanner').hidden = !newer || !info.manual && dismissed;
@@ -28374,7 +28392,7 @@ function openProposal() {
       name: name.value,
       book: books[state.book],
       song: song,
-      source: window.AndroidHost ? 'Android APK 1.14' : 'Web',
+      source: window.AndroidHost ? 'Android APK 1.15' : 'Web',
       id: proposalId
     });
   };

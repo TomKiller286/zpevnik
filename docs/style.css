@@ -83,6 +83,8 @@ body[data-book="robin"]:not(.stage) .topbar{background:#f6eff9}body[data-book="r
 body[data-book="matejickovi"]:not(.stage) .topbar{background:#edf4fb}#brandName{font-size:25px;overflow-wrap:anywhere}#updateBanner{background:white;border:2px solid #164e40;border-radius:12px;padding:14px 18px;margin:0 0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#updateBanner[hidden]{display:none}#updateBanner p{font-size:18px;font-weight:700;margin:0}#updateBanner>div{display:flex;gap:10px}#updateBanner button{min-height:50px;font-size:17px}body.stage #updateBanner{display:none}body[data-book="koledy"] .primary:hover,body[data-book="robin"] .primary:hover{color:white;background:#164e40}
 dialog select{width:100%;font:inherit;font-size:18px;min-height:48px;padding:8px;margin:10px 0 16px;border:1px solid #a8bcae;border-radius:8px;background:white;color:#213e31}.proposal-context{font-weight:700}.proposal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}dialog p{line-height:1.5}
 
+.directory-heading{flex-wrap:wrap}.directory-actions,.list-order{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.list-order button{min-height:48px}body[data-book] .list-order button.selected{background:#164e40;color:#fff;border-color:#164e40}@media print{.directory-actions{display:none!important}}
+
 /* This web edition deliberately uses flexbox rather than CSS grid. */
 [hidden]{display:none!important}body{display:block}main{max-width:1100px;padding:0 14px 20px}#menu{display:block}
 aside{display:none;position:fixed;left:0;top:0;bottom:0;height:100%;width:87%;max-width:340px;box-shadow:0 0 0 100vmax rgba(20,44,37,.35)}body.menu aside{display:flex}
@@ -98,8 +100,12 @@ body[data-controls="large"].stage .toolbar button,body[data-controls="large"].st
 body.stage #reader{min-height:0;overflow:auto;touch-action:auto;-webkit-overflow-scrolling:touch}body.stage #sheet{width:100%;min-width:100%;padding:4px}body.stage #songNote{max-height:20vh}
 #reader svg{pointer-events:none;-webkit-user-select:none;user-select:none}
 dialog{display:none;position:fixed;top:8%;left:4%;right:4%;bottom:auto;margin:0 auto;width:92%;max-width:560px;max-height:84%;overflow:auto;background:white;color:#213e31;z-index:200;padding:24px;border:2px solid #6b8375;border-radius:12px;box-shadow:0 0 0 100vmax rgba(19,43,35,.5)}dialog[open]{display:block}.modal-open{overflow:hidden}dialog button{margin:5px}dialog input,dialog textarea{max-width:100%}
-#webHelp{font-size:15px;line-height:1.5;color:#456050;padding:12px 0}#updateCheck{display:none!important}.web-warning{background:#fff0c4;padding:12px;border:1px solid #ab8126}
+#updateCheck{display:none!important}.web-warning{background:#fff0c4;padding:12px;border:1px solid #ab8126}
 body[data-book="matejickovi"] .book-picker select{color:#17558c}body[data-book="koledy"] .book-picker select{color:#87531d}body[data-book="robin"] .book-picker select{color:#684276}
 button:focus,a:focus,input:focus,select:focus,textarea:focus{outline:2px solid #c47d16;outline-offset:1px}
 @media(max-width:480px){body.stage .toolbar button,body.stage #playerExtras button{font-size:11px!important}body[data-controls="large"].stage .toolbar button,body[data-controls="large"].stage #playerExtras button{font-size:13px!important}.topbar>div{margin:0 4px}.book-picker select{font-size:16px}.topbar button{padding:8px}#alphabet button{min-height:68px}}
 @media print{body.stage{height:auto!important;overflow:visible}body.stage main,body.stage #songView{height:auto;display:block}body.stage .toolbar,body.stage #playerExtras,#webHelp,aside{display:none!important}body.stage #reader{overflow:visible}body.stage #sheet svg{width:100%!important;height:auto!important}}
+
+body[data-book] .list-order button.selected{background:#164e40;color:#fff;border-color:#164e40}.directory-actions button{margin:4px}
+
+body[data-book="matejickovi"] .list-order button.selected{background:#17558c;border-color:#17558c}body[data-book="koledy"] .list-order button.selected{background:#87531d;border-color:#87531d}body[data-book="robin"] .list-order button.selected{background:#684276;border-color:#684276}
