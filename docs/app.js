@@ -28239,7 +28239,7 @@ function receiveUpdateInfo(info) {
   if (!info || !['current', 'available', 'error'].includes(info.status)) return;
   updateInfo = info;
   $('#updateCheck').disabled = false;
-  $('#updateCheck').textContent = 'Aktualizace · ' + (info.current || '1.13');
+  $('#updateCheck').textContent = 'Aktualizace · ' + (info.current || '1.14');
   var newer = info.status === 'available' && validUpdateUrl(info.download);
   var dismissed = ((_state$updateDismisse = state.updateDismissed) === null || _state$updateDismisse === void 0 ? void 0 : _state$updateDismisse.version) === info.latest && Date.now() - state.updateDismissed.at < 24 * 60 * 60 * 1000;
   $('#updateBanner').hidden = !newer || !info.manual && dismissed;
@@ -28374,7 +28374,7 @@ function openProposal() {
       name: name.value,
       book: books[state.book],
       song: song,
-      source: window.AndroidHost ? 'Android APK 1.13' : 'Web',
+      source: window.AndroidHost ? 'Android APK 1.14' : 'Web',
       id: proposalId
     });
   };
@@ -28434,6 +28434,15 @@ $('#playerNote').onclick = function () {
     openProposal(selected, draft);
   });
   body.append(explanation, action);
+};
+$('#aboutSongbook').onclick = function () {
+  var body = modal('O zpěvníku a autorských právech');
+  ['Zpěvník Osada', 'Příprava a správa: Tomáš Wencel', 'Autorská práva k převzatým textům písní, překladům, hudbě a dalším součástem náleží jejich příslušným nositelům.', 'Zpěvník je určen ke společnému zpěvu, hře a vzdělávání.', 'Uvedení vzdělávacího účelu ani této informace nenahrazuje souhlas nositelů práv tam, kde je vyžadován.'].forEach(function (text, i) {
+    var p = document.createElement('p');
+    p.textContent = text;
+    if (i < 2) p.style.fontWeight = '700';
+    body.append(p);
+  });
 };
 if (!window.webStorageAvailable) {
   var warning = document.createElement("p");
