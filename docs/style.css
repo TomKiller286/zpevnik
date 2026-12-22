@@ -85,6 +85,8 @@ dialog select{width:100%;font:inherit;font-size:18px;min-height:48px;padding:8px
 
 .directory-heading{flex-wrap:wrap}.directory-actions,.list-order{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.list-order button{min-height:48px}body[data-book] .list-order button.selected{background:#164e40;color:#fff;border-color:#164e40}@media print{.directory-actions{display:none!important}}
 
+.home-actions{margin:12px 0}#alphabet{margin-top:16px;margin-bottom:10px}.alphabet-footer{margin:0 0 20px;text-align:right}#aboutSongbook{min-height:44px;font-size:14px;padding:6px 12px}body[data-controls="large"] #aboutSongbook{min-height:48px;font-size:16px}#home.searching .alphabet-footer{display:none}@media print{.alphabet-footer{display:none!important}}
+
 /* This web edition deliberately uses flexbox rather than CSS grid. */
 [hidden]{display:none!important}body{display:block}main{max-width:1100px;padding:0 14px 20px}#menu{display:block}
 aside{display:none;position:fixed;left:0;top:0;bottom:0;height:100%;width:87%;max-width:340px;box-shadow:0 0 0 100vmax rgba(20,44,37,.35)}body.menu aside{display:flex}
