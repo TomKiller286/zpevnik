@@ -28257,7 +28257,7 @@ function receiveUpdateInfo(info) {
   if (!info || !['current', 'available', 'error'].includes(info.status)) return;
   updateInfo = info;
   $('#updateCheck').disabled = false;
-  $('#updateCheck').textContent = 'Aktualizace · ' + (info.current || '1.17');
+  $('#updateCheck').textContent = 'Aktualizace · ' + (info.current || '1.18');
   var newer = info.status === 'available' && validUpdateUrl(info.download);
   var dismissed = ((_state$updateDismisse = state.updateDismissed) === null || _state$updateDismisse === void 0 ? void 0 : _state$updateDismisse.version) === info.latest && Date.now() - state.updateDismissed.at < 24 * 60 * 60 * 1000;
   $('#updateBanner').hidden = !newer || !info.manual && dismissed;
@@ -28392,7 +28392,7 @@ function openProposal() {
       name: name.value,
       book: books[state.book],
       song: song,
-      source: window.AndroidHost ? 'Android APK 1.17' : 'Web',
+      source: window.AndroidHost ? 'Android APK 1.18' : 'Web',
       id: proposalId
     });
   };
